@@ -1,29 +1,32 @@
-# MSNS-WEB
+# MSNS-Web v1 — School Management System Prototype
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+[![CI](https://github.com/H410M-H/msns-web-v1/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/H410M-H/msns-web-v1/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/msns-web-v1?include_prereleases&style=flat-square)](https://github.com/H410M-H/msns-web-v1/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/msns-web-v1?style=flat-square)](https://github.com/H410M-H/msns-web-v1/discussions)
 
-## What's next? How do I make an app with this?
+Foundational v1 prototype of the **M. S. Naz High School Management System**, built using the **T3 Stack** (Next.js, tRPC, Prisma, NextAuth, Tailwind CSS, Radix UI) with containerization (`Dockerfile`). Superseded in production by `H410M-H/msns-home` and `H410M-H/msns-build`.
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## 📸 Visual Preview (Live Production Evolution — `msns.edu.pk`)
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+![MSNS Live Portal](docs/screenshots/msns-production.png)
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+## 🗄️ Core Schema Models
 
-## Learn More
+`users` · `sessions` · `classes` · `students` · `StudentClass` · `employees` · `fees` · `SalaryAssignment` · `SalaryIncrement`
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+## 🚀 Getting Started
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+```bash
+git clone https://github.com/H410M-H/msns-web-v1.git
+cd msns-web-v1
+npm ci
+cp .env.example .env    # DATABASE_URL, NEXTAUTH_URL
+./start-database.sh
+npx prisma db push
+npm run dev
+```
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+Or build with Docker:
 
-## How do I deploy this?
-
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+```bash
+docker build -t msns-web-v1 .
+docker run -p 3000:3000 --env-file .env msns-web-v1
+```
